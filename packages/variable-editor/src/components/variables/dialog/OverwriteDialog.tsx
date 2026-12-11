@@ -1,7 +1,7 @@
 import {
   BasicDialogHeader,
+  BrowserDialogContent,
   Dialog,
-  DialogContent,
   DialogTrigger,
   selectRow,
   Tooltip,
@@ -57,7 +57,7 @@ export const OverwriteDialog = ({ table, children }: OverwriteVariableDialogProp
           <TooltipContent>{shortcut.label}</TooltipContent>
         </Tooltip>
       </TooltipProvider>
-      <DialogContent className='h-[80vh] w-125'>
+      <BrowserDialogContent className='w-125'>
         <BasicDialogHeader title={t('dialog.overwrite.title')} description={t('dialog.overwrite.desc')} />
         <VariableBrowser
           applyFn={node => {
@@ -65,7 +65,7 @@ export const OverwriteDialog = ({ table, children }: OverwriteVariableDialogProp
             onOpenChange(false);
           }}
         />
-      </DialogContent>
+      </BrowserDialogContent>
     </Dialog>
   );
 };
