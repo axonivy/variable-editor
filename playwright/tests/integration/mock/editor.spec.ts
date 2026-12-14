@@ -104,7 +104,7 @@ test.describe('add', () => {
     await editor.add.expectValues('NewVariable', 'MicrosoftConnector.UseUserPassFlow', 'MicrosoftConnector', 'MicrosoftConnector.UseUserPassFlow');
   });
 
-  test('keyboard', async () => {
+  test('keyboard', async ({ browserName }) => {
     await expect(editor.add.dialog).toBeHidden();
     await editor.page.keyboard.press('a');
     await editor.add.name.fill('keyboard');
@@ -116,7 +116,7 @@ test.describe('add', () => {
     await expect(editor.overwrite.importBtn.locator).toBeHidden();
 
     await editor.add.name.locator.focus();
-    await editor.page.keyboard.press('ControlOrMeta+Enter');
+    await editor.page.keyboard.press(browserName === 'webkit' ? 'Meta+Enter' : 'Control+Enter');
     await editor.add.name.expectValue('');
     await editor.add.name.fill('keyboard');
     await expect(editor.add.dialog).toBeVisible();
