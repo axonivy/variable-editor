@@ -4,9 +4,10 @@ import {
   fileMetadataFilenameExtensionOptions,
   isEnumMetadata,
   isFileMetadata,
+  isFileMetadataFilenameExtension,
+  isMetadataType,
   toFileMetadataUpdate,
   useMetadataOptions,
-  type FileMetadataFilenameExtension,
   type Metadata,
   type MetadataType
 } from '../data/metadata';
@@ -50,7 +51,11 @@ export const MetadataPart = ({ variable, onChange }: MetadataPartProps) => {
   return (
     <>
       <BasicField label={t('label.metadata')}>
-        <BasicSelect value={metadata.type === '' ? 'default' : metadata.type} items={metadataOptions} onValueChange={onValueChange} />
+        <BasicSelect
+          value={metadata.type === '' ? 'default' : metadata.type}
+          items={metadataOptions}
+          onValueChange={value => isMetadataType(value) && onValueChange(value)}
+        />
       </BasicField>
       {isEnumMetadata(metadata) && <EnumValues selectedValue={variable.value} values={metadata.values} onChange={onChange} />}
       {isFileMetadata(metadata) && (
@@ -58,7 +63,9 @@ export const MetadataPart = ({ variable, onChange }: MetadataPartProps) => {
           <BasicSelect
             value={metadata.extension}
             items={fileMetadataFilenameExtensionOptions}
-            onValueChange={(filenameExtension: FileMetadataFilenameExtension) => onChange([toFileMetadataUpdate(filenameExtension)])}
+            onValueChange={filenameExtension =>
+              isFileMetadataFilenameExtension(filenameExtension) && onChange([toFileMetadataUpdate(filenameExtension)])
+            }
           />
         </BasicField>
       )}
