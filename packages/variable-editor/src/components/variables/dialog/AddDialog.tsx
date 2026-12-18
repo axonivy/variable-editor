@@ -55,7 +55,7 @@ export const AddVariableDialog = ({ table, children }: AddVariableDialogProps) =
           <TooltipContent>{shortcut.label}</TooltipContent>
         </Tooltip>
       </TooltipProvider>
-      <DialogContent onCloseAutoFocus={e => e.preventDefault()}>
+      <DialogContent finalFocus={false}>
         <AddVariableDialogContent table={table} closeDialog={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>

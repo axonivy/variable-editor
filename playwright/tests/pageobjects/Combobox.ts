@@ -20,7 +20,8 @@ export class Combobox {
     } else {
       this.locator = parent.getByRole('combobox').nth(options?.nth ?? 0);
     }
-    this.options = parent.getByRole('option');
+    // Base UI renders the listbox in a portal outside the combobox's parent.
+    this.options = page.getByRole('option');
     this.toggleMenu = new Button(parent, { name: 'toggle menu' });
   }
 

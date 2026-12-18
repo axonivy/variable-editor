@@ -32,10 +32,9 @@ export class Message {
     await expect(this.locator).toHaveAttribute('data-state', 'error');
   }
 
-  async expectToHaveReference(tooltip: string) {
+  async expectToHaveReference(accessibleName: string) {
     await expect(this.reference).toBeVisible();
     await expect(this.reference.locator('i.ivy-exit-end')).toBeVisible();
-    await this.reference.hover();
-    await expect(this.locator.page().getByRole('tooltip')).toHaveText(tooltip);
+    await expect(this.reference).toHaveAccessibleName(accessibleName);
   }
 }
