@@ -1,6 +1,6 @@
 import { IvyIcons } from '@axonivy/ui-icons';
 import type { KnownVariables } from '@axonivy/variable-editor-protocol';
-import { Pair, Scalar, YAMLMap, isMap, isPair, isScalar, parseDocument, stringify } from 'yaml';
+import { Pair, Scalar, YAMLMap, isMap, isPair, isScalar, parse, parseDocument, stringify } from 'yaml';
 import { addSingleLeadingWhitespaceToEachLine, getLastLine, removeSingleLeadingWhitespaceFromEachLine } from '../../../utils/string/string';
 import { hasChildren } from '../../../utils/tree/tree-data';
 import {
@@ -175,11 +175,11 @@ const enrichVariableWithMetadata = (variable: Variable, metadataType: MetadataTy
 };
 
 const enrichVariableWithEnumMetadata = (variable: Variable, metadata: string) => {
-  const enumValues = metadata
-    .replace(/^enum:/, '')
-    .replace(/\s/g, '')
-    .split(',');
-  const enumMetadata: EnumMetadata = { type: 'enum', values: enumValues };
+  const list = metadata.slice('enum:'.length).trim();
+  const enumMetadata: EnumMetadata = {
+    type: 'enum',
+    values: list.startsWith("'") ? parse(`[${list}]`) : list.replace(/\s/g, '').split(',')
+  };
   variable.metadata = enumMetadata;
   return variable;
 };
@@ -246,7 +246,7 @@ const parseMetadataComment = (metadata: Metadata) => {
   switch (metadata.type) {
     case 'enum':
       if (isEnumMetadata(metadata)) {
-        metadataComment = 'enum: ' + metadata.values.join(', ');
+        metadataComment = 'enum: ' + metadata.values.map(value => `'${value.replaceAll("'", "''")}'`).join(', ');
       }
       break;
     case 'file':
