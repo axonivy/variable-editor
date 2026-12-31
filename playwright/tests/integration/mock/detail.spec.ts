@@ -112,6 +112,21 @@ test('new enum variable', async () => {
   await details.listOfPossibleValues.expectValues('Monday');
 });
 
+test('selects a CRON expression with a comma as one enum value', async () => {
+  await editor.tree.row(0).click();
+  await editor.addVariable();
+  await editor.tree.row(11).click();
+  const cron = '0 0 10,15 ? * *';
+  const details = editor.details;
+  await details.fill('Schedule', 'Off', '', 'Enum');
+  await details.listOfPossibleValues.addValue(cron);
+  await details.enumValue.choose(cron);
+
+  await details.listOfPossibleValues.expectValues('Off', cron);
+  await details.enumValue.expectValue(cron);
+  await editor.tree.row(11).expectValues(['Schedule', cron]);
+});
+
 test('add/delete enum variable', async () => {
   await editor.tree.row(0).click();
   await editor.addVariable();

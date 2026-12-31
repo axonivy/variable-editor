@@ -1,5 +1,6 @@
 import { IvyIcons } from '@axonivy/ui-icons';
 import type { KnownVariables } from '@axonivy/variable-editor-protocol';
+import type { EnumMetadata } from './metadata';
 import { content, contentStringsOnly, rootVariable } from './test-utils/variables';
 import {
   contentEmpty,
@@ -46,6 +47,15 @@ describe('toVariables', () => {
 
     test('wrongFormat', () => {
       expect(toVariables(contentWithWrongMetadataFormat)).toEqual(rootVariableParsedFromContentWithWrongMetadataFormat);
+    });
+
+    test('keeps the selected CRON expression and both options after saving', () => {
+      const root = toVariables("Variables:\n  # [enum: 'Off', '0 0 10,15 ? * *']\n  Schedule: Off\n");
+      root.children[0]!.value = '0 0 10,15 ? * *';
+      expect(toVariables(toContent(root)).children[0]).toMatchObject({
+        value: '0 0 10,15 ? * *',
+        metadata: { type: 'enum', values: ['Off', '0 0 10,15 ? * *'] }
+      });
     });
   });
 
@@ -101,6 +111,17 @@ describe('toContent', () => {
 
   test('metadata', () => {
     expect(toContent(rootVariableWithMetadata)).toEqual(contentWithMetadata);
+  });
+
+  test('quotes enum entries and preserves them on roundtrip', () => {
+    const root = toVariables('Variables:\n  key: value\n');
+    const values = ['plain', 'comma,inside', '  spaces  ', 'two words', "O'Brien", " ' , ", '', 'tab\tvalue'];
+    const metadata: EnumMetadata = { type: 'enum', values };
+    root.children[0]!.metadata = metadata;
+
+    const serialized = toContent(root);
+    expect(serialized).toContain("# [enum: 'plain', 'comma,inside', '  spaces  ', 'two words', 'O''Brien', ' '' , ', '', 'tab\tvalue']");
+    expect(toVariables(serialized).children[0]?.metadata).toEqual({ type: 'enum', values });
   });
 
   test('mixed', () => {

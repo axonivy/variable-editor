@@ -6,7 +6,7 @@ export const contentWithMetadata = `Variables:
   passwordKey: passwordValue
   # [daytime]
   daytimeKey: "08:00"
-  # [enum: value0, value1, value2]
+  # [enum: 'value0', 'value1', 'value2']
   enumKey: value1
   # [file: json]
   fileKey: fileValue
